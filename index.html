@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#7c3aed">
+    <title>MarkielDigital — Pulsa, Token PLN, Voucher Game, e-Money, Data & e-Meterai</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header dan Navigasi -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <span class="logo-badge"><i class="fas fa-bolt"></i></span>
+                <h1>MarkielDigital</h1>
+            </div>
+            <nav class="navbar">
+                <ul class="nav-menu">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#products">Produk</a></li>
+                    <li><a href="#about">Tentang Kami</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+                <!-- DARK MODE TOGGLE -->
+                <div class="dark-mode-toggle" id="darkModeToggle" title="Ganti Mode Terang / Gelap">
+                    <i class="fas fa-sun toggle-icon-sun"></i>
+                    <div class="toggle-switch">
+                        <span class="toggle-knob"></span>
+                    </div>
+                    <i class="fas fa-moon toggle-icon-moon"></i>
+                </div>
+                <div class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Slider Utama -->
+    <section id="home" class="hero-slider">
+        <div class="slider-container">
+
+            <!-- ===== TOMBOL PUTAR MUSIK ===== -->
+            <button class="music-toggle" id="musicToggle" type="button"
+                    aria-label="Putar musik" title="Putar / jeda musik latar">
+                <i class="fas fa-music music-icon"></i>
+                <span class="music-label">Putar Musik</span>
+            </button>
+            <audio id="bgMusic" preload="none"></audio>
+
+            <!-- ===== SOUND VISUALIZER ===== -->
+            <div class="music-visualizer" id="musicVisualizer" aria-hidden="true">
+                <div class="vis-bars">
+                    <span class="vis-bar"></span><span class="vis-bar"></span><span class="vis-bar"></span>
+                    <span class="vis-bar"></span><span class="vis-bar"></span><span class="vis-bar"></span>
+                    <span class="vis-bar"></span><span class="vis-bar"></span><span class="vis-bar"></span>
+                    <span class="vis-bar"></span><span class="vis-bar"></span><span class="vis-bar"></span>
+                    <span class="vis-bar"></span><span class="vis-bar"></span>
+                </div>
+            </div>
+            <div class="music-now-playing" id="musicNowPlaying" aria-live="polite"></div>
+
+            <div class="slider">
+                <div class="slide active" style="background:linear-gradient(120deg,#4c1d95 0%,#7c3aed 55%,#06b6d4 130%);">
+                    <div class="slide-content">
+                        <h2>Semua Kebutuhan Digital</h2>
+                        <p>Pulsa, token PLN, voucher game, e-money, paket data & e-Meterai — proses cepat 24 jam</p>
+                        <a href="#products" class="btn">Mulai Belanja</a>
+                    </div>
+                </div>
+                <div class="slide" style="background:linear-gradient(120deg,#312e81 0%,#6d28d9 50%,#0891b2 130%);">
+                    <div class="slide-content">
+                        <h2>Top Up Game Favoritmu</h2>
+                        <p>Mobile Legends, Free Fire, PUBG, Genshin & lainnya. Cukup masukkan User ID</p>
+                        <a href="#products" class="btn">Lihat Voucher Game</a>
+                    </div>
+                </div>
+                <div class="slide" style="background:linear-gradient(120deg,#5b21b6 0%,#7c3aed 60%,#06b6d4 130%);">
+                    <div class="slide-content">
+                        <h2>Bayar Praktis & Aman</h2>
+                        <p>Token listrik PLN dan saldo GoPay, OVO, DANA, ShopeePay langsung masuk</p>
+                        <a href="#products" class="btn">Isi Sekarang</a>
+                    </div>
+                </div>
+            </div>
+            <button class="slider-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+            <button class="slider-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+            <div class="slider-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+            <div class="hero-bottom-text">Isi ulang jadi mudah<br>Kapan saja, di mana saja</div>
+        </div>
+    </section>
+
+    <!-- Daftar Produk -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title">Produk Kami</h2>
+
+            <!-- ===== TAB NAVIGASI (6 tab) ===== -->
+            <div class="tab-nav">
+                <button class="tab-btn active" data-tab="tab-prepaid"><i class="fas fa-mobile-alt"></i> Prepaid Mobile</button>
+                <button class="tab-btn" data-tab="tab-pln"><i class="fas fa-bolt"></i> PLN Token</button>
+                <button class="tab-btn" data-tab="tab-games"><i class="fas fa-gamepad"></i> Games</button>
+                <button class="tab-btn" data-tab="tab-emoney"><i class="fas fa-wallet"></i> e-Money</button>
+                <button class="tab-btn" data-tab="tab-data"><i class="fas fa-wifi"></i> Data Package</button>
+                <button class="tab-btn" data-tab="tab-emeterai"><i class="fas fa-stamp"></i> e-Meterai</button>
+            </div>
+            <div class="tab-nav-floor"></div>
+
+            <!-- Tab content (product-grid diisi oleh script.js, tanpa pagination) -->
+            <div class="tab-content active" id="tab-prepaid"><div class="product-grid" id="grid-prepaid"></div></div>
+            <div class="tab-content" id="tab-pln"><div class="product-grid" id="grid-pln"></div></div>
+            <div class="tab-content" id="tab-games"><div class="product-grid" id="grid-games"></div></div>
+            <div class="tab-content" id="tab-emoney"><div class="product-grid" id="grid-emoney"></div></div>
+            <div class="tab-content" id="tab-data"><div class="product-grid" id="grid-data"></div></div>
+            <div class="tab-content" id="tab-emeterai"><div class="product-grid" id="grid-emeterai"></div></div>
+
+        </div>
+    </section>
+
+    <!-- ===== KERANJANG BELANJA ===== -->
+    <div class="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2><i class="fas fa-shopping-cart"></i> Keranjang Belanja</h2>
+                <span class="close-cart">&times;</span>
+            </div>
+            <div class="cart-middle">
+                <div class="cart-items-scroll">
+                    <div class="cart-items"><!-- diisi JS --></div>
+                </div>
+            </div>
+            <div class="cart-bottom">
+                <div class="cart-total-area">
+                    <div class="cart-grand-total" id="grandTotalArea">
+                        <span>Total Bayar</span>
+                        <span id="grandTotalAmount" class="grand-total-value">Rp 0</span>
+                    </div>
+                </div>
+                <div class="cart-footer">
+                    <button class="btn checkout-btn" id="checkoutBtn"><i class="fas fa-credit-card"></i> Checkout</button>
+                    <button class="btn clear-cart"><i class="fas fa-trash"></i> Kosongkan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Modal Detil / Spesifikasi Produk ===== -->
+    <div class="spec-modal">
+        <div class="spec-content">
+            <div class="spec-header">
+                <h2><i class="fas fa-layer-group"></i> Detil Produk</h2>
+                <span class="close-spec">&times;</span>
+            </div>
+            <div class="spec-body"><!-- diisi JS --></div>
+        </div>
+    </div>
+
+    <!-- ===== Modal Tentang Kami ===== -->
+    <div class="about-modal">
+        <div class="about-content">
+            <div class="about-header">
+                <h2><i class="fas fa-store"></i> Tentang Kami</h2>
+                <span class="close-about">&times;</span>
+            </div>
+            <div class="about-body">
+                <p><strong>MarkielDigital</strong> <br>layanan isi ulang produk digital yang cepat, aman & otomatis 24 jam.</p>
+                <p><strong>MarkielDigital</strong> <br>melayani pulsa semua operator, token listrik PLN, voucher game, top up e-money, paket data & e-Meterai resmi.</p>
+                <p><strong>MarkielDigital</strong> <br>belanja mudah, harga bersahabat, langsung diproses.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MarkielDigital</h3>
+                    <p>Isi ulang produk digital: pulsa, token PLN, voucher game, e-money, paket data & e-Meterai. Cepat, aman & otomatis.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontak Kami</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> MarkielDigital</p>
+                    <p><i class="fab fa-whatsapp"></i> 0819-9497-0727</p>
+                    <p><i class="fas fa-envelope"></i> admin@markiel-olshop.net</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Ikuti Kami</h3>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1H7rfVfxbt/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/markielolshop" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/6281994970727" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MarkielDigital. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== MODAL DATA PEMESAN (pengganti Data Pengiriman — produk digital tanpa alamat) ===== -->
+    <div class="payment-modal" id="ordererModal">
+        <div class="payment-content">
+            <div class="payment-header">
+                <h2><i class="fas fa-user"></i> Data Pemesan</h2>
+                <span class="close-payment" id="closeOrderer">&times;</span>
+            </div>
+            <div class="payment-body">
+                <div class="payment-summary" id="ordererSummary"><!-- diisi JS --></div>
+                <p class="pay-instruction" style="margin-top:14px;">Struk & notifikasi pesanan akan dikirim ke WhatsApp ini.</p>
+                <div class="shipping-form">
+                    <div class="shipping-field">
+                        <label for="ordName">Nama Pemesan <span class="required">*</span></label>
+                        <input type="text" id="ordName" placeholder="Nama lengkap" autocomplete="name">
+                    </div>
+                    <div class="shipping-field">
+                        <label for="ordWa">No. WhatsApp <span class="required">*</span></label>
+                        <input type="tel" id="ordWa" placeholder="Contoh: 08123456789" inputmode="tel" autocomplete="tel">
+                        <small class="field-hint">Untuk struk & konfirmasi pesanan</small>
+                    </div>
+                    <div class="shipping-action-row">
+                        <button class="btn-link-small" id="clearOrdererBtn" type="button">
+                            <i class="fas fa-trash-alt"></i> Hapus data tersimpan di browser
+                        </button>
+                    </div>
+                </div>
+                <p class="pay-note"><i class="fas fa-shield-alt"></i> Data Anda tersimpan di browser untuk memudahkan order berikutnya (bisa dihapus kapan saja).</p>
+            </div>
+            <div class="payment-footer">
+                <button class="btn btn-back" id="ordererBackBtn" type="button"><i class="fas fa-arrow-left"></i> Kembali</button>
+                <button class="btn btn-confirm" id="ordererNextBtn" type="button" disabled>Lanjut ke Pembayaran <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODAL PEMBAYARAN — QRIS & Transfer Bank (dipertahankan spt asli) ===== -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-content">
+            <div class="payment-header">
+                <h2><i class="fas fa-credit-card"></i> Pembayaran</h2>
+                <span class="close-payment" id="closePayment">&times;</span>
+            </div>
+            <div class="payment-body">
+                <div class="payment-summary">
+                    <div class="pay-sum-row"><span>Total Item</span><span id="payTotalBarang">Rp 0</span></div>
+                    <div class="pay-sum-row"><span>Biaya Layanan</span><span id="payFeeAmount">Rp 0</span></div>
+                    <div class="pay-sum-grand"><span>Total Bayar</span><span id="payGrandTotal">Rp 0</span></div>
+                </div>
+
+                <p class="pay-method-title"><i class="fas fa-hand-pointer"></i> Pilih Metode Pembayaran:</p>
+                <div class="pay-method-tabs">
+                    <button class="pay-tab-btn active" id="tabQris" onclick="selectPayMethod('qris')"><i class="fas fa-qrcode"></i> QRIS</button>
+                    <button class="pay-tab-btn" id="tabTransfer" onclick="selectPayMethod('transfer')"><i class="fas fa-university"></i> Transfer Bank</button>
+                    <button class="pay-tab-btn" id="tabQrisGopay" onclick="selectPayMethod('qris_gopay')"><i class="fas fa-wallet"></i> QRIS GoPay</button>
+                </div>
+
+                <!-- AREA: QRIS -->
+                <div class="pay-area" id="payQrisArea">
+                    <p class="pay-instruction">Scan QR berikut dengan aplikasi e-wallet / m-banking (GoPay, OVO, DANA, ShopeePay, BCA, BSI, BNI, CIMB, BRI, Mandiri, Permata dll). QR berlaku 15 menit.</p>
+                    <div class="qris-wrapper" style="text-align:center;">
+                        <svg viewBox="0 0 120 120" width="170" height="170" role="img" aria-label="Contoh QR">
+                          <rect width="120" height="120" fill="#fff"/>
+                          <g fill="#2d2748">
+                            <rect x="8" y="8" width="28" height="28"/><rect x="16" y="16" width="12" height="12" fill="#fff"/>
+                            <rect x="84" y="8" width="28" height="28"/><rect x="92" y="16" width="12" height="12" fill="#fff"/>
+                            <rect x="8" y="84" width="28" height="28"/><rect x="16" y="92" width="12" height="12" fill="#fff"/>
+                            <rect x="48" y="8" width="8" height="8"/><rect x="64" y="8" width="8" height="8"/><rect x="48" y="24" width="8" height="8"/>
+                            <rect x="8" y="48" width="8" height="8"/><rect x="24" y="48" width="8" height="8"/><rect x="48" y="48" width="16" height="16"/>
+                            <rect x="72" y="48" width="8" height="8"/><rect x="88" y="48" width="8" height="8"/><rect x="104" y="48" width="8" height="8"/>
+                            <rect x="48" y="72" width="8" height="8"/><rect x="64" y="72" width="8" height="8"/><rect x="88" y="72" width="8" height="8"/>
+                            <rect x="48" y="88" width="8" height="8"/><rect x="72" y="88" width="8" height="8"/><rect x="96" y="88" width="8" height="8"/>
+                            <rect x="48" y="104" width="8" height="8"/><rect x="80" y="104" width="8" height="8"/>
+                          </g>
+                        </svg>
+                    </div>
+                    <p class="pay-note"><i class="fas fa-info-circle"></i> Contoh QR — hubungkan dengan gateway pembayaran (mis. Midtrans) di backend agar QR dinamis muncul otomatis.</p>
+                </div>
+
+                <!-- AREA: Transfer Bank -->
+                <div class="pay-area" id="payTransferArea" style="display:none;">
+                    <p class="pay-instruction">Transfer ke salah satu rekening berikut, lalu kirim bukti transfer ke WhatsApp kami:</p>
+                    <div class="bank-list" id="bankList">
+                        <div class="bank-item"><strong>BCA</strong> — 1234567890 — a.n. Markiel Digital</div>
+                        <div class="bank-item"><strong>Mandiri</strong> — 9876543210 — a.n. Markiel Digital</div>
+                        <div class="bank-item"><strong>BRI</strong> — 5544332211 — a.n. Markiel Digital</div>
+                    </div>
+                    <p class="pay-note"><i class="fas fa-info-circle"></i> Setelah transfer, kirim bukti + nama pemesan ke WhatsApp kami lewat tombol <strong>Konfirmasi Pesanan</strong>.</p>
+                </div>
+
+                <!-- AREA: QRIS GoPay -->
+                <div class="pay-area" id="payQrisGopayArea" style="display:none;">
+                    <p class="pay-instruction">Scan QRIS GoPay berikut, lalu selesaikan pembayaran sesuai <strong>Total Bayar</strong> di atas:</p>
+                    <div class="qris-gopay-wrapper" style="text-align:center;padding:24px;color:#95a5a6;">
+                        <i class="fas fa-qrcode" style="font-size:64px;"></i>
+                        <p style="margin-top:8px;">Letakkan gambar QRIS GoPay Anda di sini<br><small>(file: qris-gopay.jpg)</small></p>
+                    </div>
+                    <p class="pay-note"><i class="fas fa-info-circle"></i> Setelah bayar, kirim bukti + nama pemesan lewat tombol <strong>Konfirmasi Pesanan</strong>.</p>
+                </div>
+            </div>
+
+            <div class="payment-footer">
+                <a class="btn pay-confirm-btn" id="payConfirmBtn" href="#" target="_blank" rel="noopener"><i class="fas fa-check-circle"></i> Konfirmasi Pesanan</a>
+                <button class="btn pay-back-btn" id="payBackBtn"><i class="fas fa-arrow-left"></i> Kembali</button>
+            </div>
+        </div>
+    </div>
+    <!-- ===== END MODAL PEMBAYARAN ===== -->
+
+    <script src="script.js"></script>
+</body>
+</html>
