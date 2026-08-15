@@ -2485,3 +2485,11 @@ body.dark .bank-item { background:#252535; color:#e0e0e0; }
 .hero-slider { height: 82vh; min-height: 460px; }
 .slider { width: 100%; }
 .slide { flex: 0 0 100%; width: 100%; }
+
+/* --- QRIS dinamis (Midtrans) --- */
+.qris-img { border:1px solid #eee; border-radius:10px; padding:6px; background:#fff; }
+.qris-countdown { text-align:center; margin:12px 0 4px; font-size:0.95rem; color:#2d2748; }
+.qris-countdown strong { color:#e74c3c; }
+.qris-status { text-align:center; margin:6px 0 4px; font-size:0.95rem; color:#7c3aed; font-weight:600; }
+body.dark .qris-countdown { color:#e0e0e0; }
+body.dark .qris-img { background:#fff; }

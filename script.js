@@ -368,32 +368,126 @@ document.getElementById('ordererNextBtn').addEventListener('click', () => {
   document.body.style.overflow = 'hidden';
 });
 
+const PAY_ENDPOINT = 'pay.php';   // backend Midtrans (di folder yang sama)
+let payCtx = { name:'', wa:'', total:0 };          // konteks order aktif
+let qrisOrderId = null, qrisPoll = null, qrisTimer = null;
+
 function fillPayment(name, wa){
   const total = cartTotal();
+  payCtx = { name, wa, total };
   document.getElementById('payTotalBarang').textContent = rupiah(total);
   document.getElementById('payFeeAmount').textContent   = rupiah(0);
   document.getElementById('payGrandTotal').textContent  = rupiah(total);
 
+  // Link WhatsApp konfirmasi (dipakai utk Transfer Bank / QRIS GoPay)
   let msg = `Halo MarkielDigital, saya *${name}* konfirmasi pesanan:%0A`;
   cart.forEach((it,i) => { msg += `${i+1}. ${it.name} - ${it.denom} | ${it.targetLabel}: ${it.target} = ${rupiah(it.price)}%0A`; });
   msg += `%0ATotal: *${rupiah(total)}*%0AWA saya: ${wa}`;
   document.getElementById('payConfirmBtn').href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
+
+  resetQrisArea();                 // kembalikan QRIS ke state awal
+  selectPayMethod('qris');         // default tampil QRIS
 }
 
 /* Ganti metode pembayaran (dipanggil dari onclick di HTML) */
 function selectPayMethod(method){
   document.querySelectorAll('.pay-tab-btn').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.pay-area').forEach(a => a.style.display = 'none');
-  ({qris:'tabQris', transfer:'tabTransfer', qris_gopay:'tabQrisGopay'})[method];
-  const tabId = {qris:'tabQris', transfer:'tabTransfer', qris_gopay:'tabQrisGopay'}[method];
+  const tabId  = {qris:'tabQris', transfer:'tabTransfer', qris_gopay:'tabQrisGopay'}[method];
   const areaId = {qris:'payQrisArea', transfer:'payTransferArea', qris_gopay:'payQrisGopayArea'}[method];
   document.getElementById(tabId).classList.add('active');
   document.getElementById(areaId).style.display = 'block';
+  // Tombol "Konfirmasi Pesanan" (WA) hanya untuk Transfer Bank / QRIS GoPay.
+  // QRIS otomatis terdeteksi, jadi tombol WA disembunyikan.
+  document.getElementById('payConfirmBtn').style.display = (method === 'qris') ? 'none' : '';
 }
 window.selectPayMethod = selectPayMethod;
 
-document.getElementById('closePayment').addEventListener('click', () => { paymentModal.style.display='none'; if(!anyOpen()) document.body.style.overflow=''; });
-document.getElementById('payBackBtn').addEventListener('click', () => { paymentModal.style.display='none'; ordererModal.style.display='flex'; document.body.style.overflow='hidden'; });
+/* ---------- QRIS DINAMIS (Midtrans) ---------- */
+function qrisShowState(which){
+  ['qrisInitState','qrisActiveState','qrisSuccessState','qrisExpiredState']
+    .forEach(id => { const el=document.getElementById(id); if(el) el.style.display='none'; });
+  const t=document.getElementById(which); if(t) t.style.display='block';
+}
+function resetQrisArea(){
+  stopQrisWatch();
+  qrisOrderId = null;
+  qrisShowState('qrisInitState');
+}
+function stopQrisWatch(){
+  if(qrisPoll){ clearInterval(qrisPoll); qrisPoll=null; }
+  if(qrisTimer){ clearInterval(qrisTimer); qrisTimer=null; }
+}
+
+async function generateQris(){
+  const btn = document.getElementById('generateQrisBtn');
+  if(btn){ btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...'; }
+  // Siapkan item utk backend (harga dihitung ulang di server).
+  const items = cart.map(it => ({ id: it.pid, name: `${it.name} ${it.denom}`, price: it.price, qty: 1 }));
+  try{
+    const res = await fetch(`${PAY_ENDPOINT}?action=create`, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ items, name: payCtx.name, wa: payCtx.wa })
+    }).then(r=>r.json());
+
+    if(!res.ok){ throw new Error(res.error || 'Gagal membuat QRIS'); }
+
+    qrisOrderId = res.order_id;
+    document.getElementById('qrisDynamicImg').src = res.qr_url;
+    document.getElementById('qrisOrderIdLabel').textContent = res.order_id;
+    qrisShowState('qrisActiveState');
+    startQrisCountdown(res.expiry_seconds || 900);
+    startQrisPolling();
+  }catch(err){
+    alert('Gagal menampilkan QRIS: ' + err.message + '\n\nPastikan pay.php sudah diupload & Server Key Midtrans terisi.');
+    if(btn){ btn.disabled=false; btn.innerHTML='<i class="fas fa-qrcode"></i> Tampilkan QR Code'; }
+  }
+}
+
+function startQrisCountdown(seconds){
+  let left = seconds;
+  const label = document.getElementById('qrisTimeLeft');
+  const tick = () => {
+    if(left <= 0){ stopQrisWatch(); qrisShowState('qrisExpiredState'); return; }
+    const m = String(Math.floor(left/60)).padStart(2,'0');
+    const s = String(left%60).padStart(2,'0');
+    if(label) label.textContent = `${m}:${s}`;
+    left--;
+  };
+  tick();
+  qrisTimer = setInterval(tick, 1000);
+}
+
+function startQrisPolling(){
+  if(qrisPoll) clearInterval(qrisPoll);
+  checkQrisStatus();                       // cek langsung sekali
+  qrisPoll = setInterval(checkQrisStatus, 5000);
+}
+
+async function checkQrisStatus(){
+  if(!qrisOrderId) return;
+  try{
+    const res = await fetch(`${PAY_ENDPOINT}?action=status&order_id=${encodeURIComponent(qrisOrderId)}`).then(r=>r.json());
+    if(!res.ok) return;
+    if(res.status === 'paid'){
+      stopQrisWatch();
+      document.getElementById('qrisSuccessOrderId').textContent = qrisOrderId;
+      qrisShowState('qrisSuccessState');
+      cart = []; saveCart();          // kosongkan keranjang setelah bayar
+    }else if(res.status === 'expired' || res.status === 'failed'){
+      stopQrisWatch();
+      qrisShowState('qrisExpiredState');
+    }
+  }catch(e){ /* diamkan, coba lagi siklus berikut */ }
+}
+
+document.addEventListener('click', e => {
+  if(e.target.closest('#generateQrisBtn'))   generateQris();
+  if(e.target.closest('#regenerateQrisBtn')){ qrisShowState('qrisInitState'); const b=document.getElementById('generateQrisBtn'); if(b){b.disabled=false;b.innerHTML='<i class="fas fa-qrcode"></i> Tampilkan QR Code';} }
+});
+
+document.getElementById('closePayment').addEventListener('click', () => { stopQrisWatch(); paymentModal.style.display='none'; if(!anyOpen()) document.body.style.overflow=''; });
+document.getElementById('payBackBtn').addEventListener('click', () => { stopQrisWatch(); paymentModal.style.display='none'; ordererModal.style.display='flex'; document.body.style.overflow='hidden'; });
 
 /* =========================================================
    MODAL: helper umum (cart/spec/about/orderer/payment)

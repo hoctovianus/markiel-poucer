@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#7c3aed">
     <title>MarkielDigital — Pulsa, Token PLN, Voucher Game, e-Money, Data & e-Meterai</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chat-widget.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -267,26 +268,49 @@
                     <button class="pay-tab-btn" id="tabQrisGopay" onclick="selectPayMethod('qris_gopay')"><i class="fas fa-wallet"></i> QRIS GoPay</button>
                 </div>
 
-                <!-- AREA: QRIS -->
+                <!-- AREA: QRIS (Dinamis via Midtrans) -->
                 <div class="pay-area" id="payQrisArea">
-                    <p class="pay-instruction">Scan QR berikut dengan aplikasi e-wallet / m-banking (GoPay, OVO, DANA, ShopeePay, BCA, BSI, BNI, CIMB, BRI, Mandiri, Permata dll). QR berlaku 15 menit.</p>
-                    <div class="qris-wrapper" style="text-align:center;">
-                        <svg viewBox="0 0 120 120" width="170" height="170" role="img" aria-label="Contoh QR">
-                          <rect width="120" height="120" fill="#fff"/>
-                          <g fill="#2d2748">
-                            <rect x="8" y="8" width="28" height="28"/><rect x="16" y="16" width="12" height="12" fill="#fff"/>
-                            <rect x="84" y="8" width="28" height="28"/><rect x="92" y="16" width="12" height="12" fill="#fff"/>
-                            <rect x="8" y="84" width="28" height="28"/><rect x="16" y="92" width="12" height="12" fill="#fff"/>
-                            <rect x="48" y="8" width="8" height="8"/><rect x="64" y="8" width="8" height="8"/><rect x="48" y="24" width="8" height="8"/>
-                            <rect x="8" y="48" width="8" height="8"/><rect x="24" y="48" width="8" height="8"/><rect x="48" y="48" width="16" height="16"/>
-                            <rect x="72" y="48" width="8" height="8"/><rect x="88" y="48" width="8" height="8"/><rect x="104" y="48" width="8" height="8"/>
-                            <rect x="48" y="72" width="8" height="8"/><rect x="64" y="72" width="8" height="8"/><rect x="88" y="72" width="8" height="8"/>
-                            <rect x="48" y="88" width="8" height="8"/><rect x="72" y="88" width="8" height="8"/><rect x="96" y="88" width="8" height="8"/>
-                            <rect x="48" y="104" width="8" height="8"/><rect x="80" y="104" width="8" height="8"/>
-                          </g>
-                        </svg>
+
+                    <!-- STATE 1: belum generate -->
+                    <div id="qrisInitState">
+                        <p class="pay-instruction">Klik tombol di bawah untuk menampilkan QR Code pembayaran. QR berlaku 15 menit.</p>
+                        <div style="text-align:center; margin:22px 0;">
+                            <button class="btn" id="generateQrisBtn" type="button"><i class="fas fa-qrcode"></i> Tampilkan QR Code</button>
+                        </div>
                     </div>
-                    <p class="pay-note"><i class="fas fa-info-circle"></i> Contoh QR — hubungkan dengan gateway pembayaran (mis. Midtrans) di backend agar QR dinamis muncul otomatis.</p>
+
+                    <!-- STATE 2: menunggu pembayaran -->
+                    <div id="qrisActiveState" style="display:none;">
+                        <p class="pay-instruction">Scan QR berikut dengan aplikasi e-wallet / m-banking (GoPay, OVO, DANA, ShopeePay, BCA, BSI, BNI, CIMB, BRI, Mandiri, Permata dll):</p>
+                        <div class="qris-wrapper" style="text-align:center;">
+                            <img src="" alt="QRIS Dinamis" class="qris-img" id="qrisDynamicImg" style="max-width:230px;width:100%;">
+                        </div>
+                        <div class="qris-countdown" id="qrisCountdown"><i class="fas fa-clock"></i> Berlaku selama: <strong id="qrisTimeLeft">15:00</strong></div>
+                        <div class="qris-status" id="qrisStatus"><i class="fas fa-spinner fa-spin"></i> Menunggu pembayaran...</div>
+                        <p class="pay-note"><i class="fas fa-info-circle"></i> Halaman otomatis diperbarui setelah pembayaran berhasil. Jangan tutup halaman ini.</p>
+                        <p class="pay-note" style="font-size:12px;color:#888;">ID Pesanan: <span id="qrisOrderIdLabel">-</span></p>
+                    </div>
+
+                    <!-- STATE 3: berhasil -->
+                    <div id="qrisSuccessState" style="display:none;">
+                        <div style="text-align:center; padding:28px 20px;">
+                            <i class="fas fa-check-circle" style="font-size:66px; color:#27ae60;"></i>
+                            <h3 style="color:#27ae60; margin:14px 0 8px;">Pembayaran Berhasil!</h3>
+                            <p>Terima kasih, pesanan Anda telah kami terima dan akan segera diproses.</p>
+                            <p style="font-size:13px; color:#666; margin-top:10px;">ID Pesanan: <strong id="qrisSuccessOrderId">-</strong></p>
+                        </div>
+                    </div>
+
+                    <!-- STATE 4: kadaluarsa -->
+                    <div id="qrisExpiredState" style="display:none;">
+                        <div style="text-align:center; padding:28px 20px;">
+                            <i class="fas fa-times-circle" style="font-size:66px; color:#e74c3c;"></i>
+                            <h3 style="color:#e74c3c; margin:14px 0 8px;">QR Code Kadaluarsa</h3>
+                            <p>Waktu pembayaran habis. Silakan buat QR Code baru.</p>
+                            <button class="btn" id="regenerateQrisBtn" type="button" style="margin-top:14px;"><i class="fas fa-redo"></i> Buat QR Baru</button>
+                        </div>
+                    </div>
+
                 </div>
 
                 <!-- AREA: Transfer Bank -->
@@ -320,5 +344,6 @@
     <!-- ===== END MODAL PEMBAYARAN ===== -->
 
     <script src="script.js"></script>
+    <script src="chat-widget.js" defer></script>
 </body>
 </html>
